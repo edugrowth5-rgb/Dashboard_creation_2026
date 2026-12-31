@@ -290,11 +290,13 @@
     </div>
 
     <!-- कैटेगरी फिल्टर बटन -->
+    <!-- कैटेगरी फिल्टर बटन -->
     <div class="filter-buttons">
       <button class="filter-btn active" onclick="setCategory('all', this)">सभी ऐप्स</button>
       <button class="filter-btn" onclick="setCategory('maths', this)">गणित (Maths)</button>
-      <button class="filter-btn" onclick="setCategory('science', this)">विज्ञान (Science)</button>
-      <button class="filter-btn" onclick="setCategory('quiz', this)">क्विज़ / GK</button>
+      <button class="filter-btn" onclick="setCategory('scisst', this)">विज्ञान/सामाजिक विज्ञान (Science/sst)</button>
+      <button class="filter-btn" onclick="setCategory('gk', this)">GK</button>
+      <button class="filter-btn" onclick="setCategory('conversation', this)">वार्तालाप / Conversation</button>
     </div>
 
     <!-- ऐप्स की टाइल्स ग्रिड -->
@@ -305,39 +307,52 @@
         <div>
           <div class="tile-header">
             <span class="tile-icon">🧮</span>
-            <span class="badge">गणित</span>
+            <span class="badge">Maths</span>
           </div>
           <h3>मैथ्स प्रैक्टिस ऐप</h3>
           <p>तेज़ गणना, फॉर्मूला और गणित के सवालों का अभ्यास करें।</p>
         </div>
         <!-- नीचे href="" के अंदर अपने ऐप का GitHub Pages लिंक पेस्ट करें -->
-        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="open-btn">ऐप खोलें →</a>
+        <a href="https://edugrowth5-rgb.github.io/My-12345-54321-55555-Maths-App/" target="_blank" class="open-btn">ऐप खोलें →</a>
       </div>
 
       <!-- टाइल 2: क्विज़ कैटेगरी -->
-      <div class="tile" data-category="quiz" style="border-top-color: #10b981;">
+      <div class="tile" data-category="gk" style="border-top-color: #10b981;">
         <div>
           <div class="tile-header">
             <span class="tile-icon">🌍</span>
-            <span class="badge" style="background-color: #ecfdf5; color: #059669;">क्विज़ / GK</span>
+            <span class="badge" style="background-color: #ecfdf5; color: #059669;">GK</span>
           </div>
-          <h3>सामान्य ज्ञान (GK Quiz)</h3>
-          <p>प्रतियोगी परीक्षाओं के लिए महत्वपूर्ण सामान्य ज्ञान प्रश्नोत्तरी।</p>
+          <h3>सामान्य ज्ञान (GK)</h3>
+          <p>प्रतियोगी परीक्षाओं के लिए महत्वपूर्ण सामान्य ज्ञान ।</p>
         </div>
-        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="open-btn" style="background-color: #10b981;">ऐप खोलें →</a>
+        <a href="https://edugrowth5-rgb.github.io/My-2026-GK-Assistant/" target="_blank" class="open-btn" style="background-color: #10b981;">ऐप खोलें →</a>
       </div>
 
       <!-- टाइल 3: विज्ञान कैटेगरी -->
-      <div class="tile" data-category="science" style="border-top-color: #f59e0b;">
+      <div class="tile" data-category="scisst" style="border-top-color: #f59e0b;">
         <div>
           <div class="tile-header">
             <span class="tile-icon">🔬</span>
-            <span class="badge" style="background-color: #fffbeb; color: #d97706;">विज्ञान</span>
+            <span class="badge" style="background-color: #fffbeb; color: #d97706;">Science/sst</span>
           </div>
-          <h3>विज्ञान टेस्ट सीरीज</h3>
-          <p>भौतिक, रसायन और जीव विज्ञान के महत्वपूर्ण प्रश्न।</p>
+          <h3>विज्ञान और सामाजिक विज्ञान टेस्ट सीरीज</h3>
+          <p>भौतिक, रसायन, जीव विज्ञान और सामाजिक विज्ञान के महत्वपूर्ण प्रश्न।</p>
         </div>
-        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="open-btn" style="background-color: #f59e0b;">ऐप खोलें →</a>
+        <a href="https://edugrowth5-rgb.github.io/My-Sci-SST-App/" target="_blank" class="open-btn" style="background-color: #f59e0b;">ऐप खोलें →</a>
+      </div>
+
+            <!-- टाइल 4: English Conversation -->
+      <div class="tile" data-category="conversation" style="border-top-color: #f59e0b;">
+        <div>
+          <div class="tile-header">
+            <span class="tile-icon">👥</span>
+            <span class="badge" style="background-color: #fffbeb; color: #d97706;">English Conversation</span>
+          </div>
+          <h3>English Conversation</h3>
+          <p>English Conversation on different topics</p>
+        </div>
+        <a href="https://edugrowth5-rgb.github.io/MyyyyyyyyyyySpokennnnnnnnnnnEnglishhhhhhhhhhh/" target="_blank" class="open-btn" style="background-color: #f59e0b;">ऐप खोलें →</a>
       </div>
 
       <!-- नया ऐप जोड़ने के लिए ऊपर के किसी भी <div class="tile"...> ब्लॉक को कॉपी करें और data-category को 'maths', 'science' या 'quiz' में सेट करें -->
