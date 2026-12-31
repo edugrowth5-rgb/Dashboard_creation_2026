@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>मेरा एजुकेशनल हब | सभी ऐप्स एक जगह</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <style>
+    /* बेसिक सेटिंग्स */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    body {
+      background-color: #f0f4f8;
+      color: #1e293b;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* हेडर (Header) */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: white;
+      padding: 2.2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 1.2rem auto;
+    }
+
+    /* सर्च बार */
+    .search-container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem; /* 16px से कम न करें ताकि मोबाइल पर ऑटो-ज़ूम न हो */
+      outline: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* मुख्य कंटेनर */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    /* विज्ञापन (AdSense) लगाने की जगह का डिज़ाइन */
+    .ad-banner {
+      background-color: #e2e8f0;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      min-height: 90px;
+      margin: 1.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    /* कैटेगरी फिल्टर बटन */
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 8px 18px;
+      min-height: 44px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 4px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    /* टाइल्स ग्रिड (मोबाइल, टैबलेट और डेस्कटॉप फ्रेंडली) */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    /* हर एक टाइल (Card) */
+    .tile {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 5px solid #3b82f6;
+    }
+
+    .tile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      gap: 8px;
+    }
+
+    .tile-icon {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .badge {
+      background-color: #eff6ff;
+      color: #2563eb;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .tile h3 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+      overflow-wrap: break-word;
+    }
+
+    .tile p {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+      overflow-wrap: break-word;
+    }
+
+    /* ऐप खोलने का बटन */
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      text-align: center;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+
+    /* कोई रिजल्ट न मिलने पर दिखने वाला मैसेज */
+    .no-results {
+      display: none;
+      text-align: center;
+      color: #64748b;
+      font-size: 1.1rem;
+      font-weight: 500;
+      padding: 2.5rem 1rem;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-top: 1rem;
+    }
+
+    /* फुटर */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 3rem;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Hover इफ़ेक्ट केवल कंप्यूटर/माउस वाले डिवाइस के लिए */
+    @media (hover: hover) {
+      .filter-btn:hover {
+        background-color: #e0e7ff;
+        border-color: #3b82f6;
+      }
+
+      .tile:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .open-btn:hover {
+        background-color: #1d4ed8;
+      }
+    }
+
+    /* टैबलेट और मोबाइल के लिए सटीक एडजस्टमेंट */
+    @media (max-width: 768px) {
+      .filter-buttons {
+        gap: 8px;
+      }
+      .filter-btn {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+      .container {
+        padding: 0 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 1.6rem 1rem;
+      }
+      .tile {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- हेडर -->
+  <header>
+    <h1>मेरा एजुकेशनल हब</h1>
+    <p>पढ़ाई, प्रैक्टिस और परीक्षा की तैयारी के लिए मेरे सभी ऐप्स एक ही जगह</p>
+    <div class="search-container">
+      <input type="text" id="searchInput" oninput="applyFilters()" placeholder="ऐप का नाम खोजें (जैसे: Maths, GK, Quiz)...">
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- विज्ञापन स्थान 1 (Top Banner AdSense Slot) -->
+    <div class="ad-banner">
+      <!-- भविष्य में अपना Google AdSense का विज्ञापन कोड यहाँ पेस्ट करें -->
+      <span>विज्ञापन स्थान (Top Banner Ad - 728x90 / Responsive)</span>
+    </div>
+
+    <!-- कैटेगरी फिल्टर बटन -->
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="setCategory('all', this)">सभी ऐप्स</button>
+      <button class="filter-btn" onclick="setCategory('maths', this)">गणित (Maths)</button>
+      <button class="filter-btn" onclick="setCategory('science', this)">विज्ञान (Science)</button>
+      <button class="filter-btn" onclick="setCategory('quiz', this)">क्विज़ / GK</button>
+    </div>
+
+    <!-- ऐप्स की टाइल्स ग्रिड -->
+    <div class="tiles-grid" id="tilesGrid">
+
+      <!-- टाइल 1: गणित कैटेगरी -->
+      <div class="tile" data-category="maths">
+        <div>
+          <div class="tile-header">
+            <span class="tile-icon">🧮</span>
+            <span class="badge">गणित</span>
+          </div>
+          <h3>मैथ्स प्रैक्टिस ऐप</h3>
+          <p>तेज़ गणना, फॉर्मूला और गणित के सवालों का अभ्यास करें।</p>
+        </div>
+        <!-- नीचे href="" के अंदर अपने ऐप का GitHub Pages लिंक पेस्ट करें -->
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="open-btn">ऐप खोलें →</a>
+      </div>
+
+      <!-- टाइल 2: क्विज़ कैटेगरी -->
+      <div class="tile" data-category="quiz" style="border-top-color: #10b981;">
+        <div>
+          <div class="tile-header">
+            <span class="tile-icon">🌍</span>
+            <span class="badge" style="background-color: #ecfdf5; color: #059669;">क्विज़ / GK</span>
+          </div>
+          <h3>सामान्य ज्ञान (GK Quiz)</h3>
+          <p>प्रतियोगी परीक्षाओं के लिए महत्वपूर्ण सामान्य ज्ञान प्रश्नोत्तरी।</p>
+        </div>
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="open-btn" style="background-color: #10b981;">ऐप खोलें →</a>
+      </div>
+
+      <!-- टाइल 3: विज्ञान कैटेगरी -->
+      <div class="tile" data-category="science" style="border-top-color: #f59e0b;">
+        <div>
+          <div class="tile-header">
+            <span class="tile-icon">🔬</span>
+            <span class="badge" style="background-color: #fffbeb; color: #d97706;">विज्ञान</span>
+          </div>
+          <h3>विज्ञान टेस्ट सीरीज</h3>
+          <p>भौतिक, रसायन और जीव विज्ञान के महत्वपूर्ण प्रश्न।</p>
+        </div>
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="open-btn" style="background-color: #f59e0b;">ऐप खोलें →</a>
+      </div>
+
+      <!-- नया ऐप जोड़ने के लिए ऊपर के किसी भी <div class="tile"...> ब्लॉक को कॉपी करें और data-category को 'maths', 'science' या 'quiz' में सेट करें -->
+
+    </div>
+
+    <!-- कोई रिजल्ट न मिलने पर दिखने वाला मैसेज बॉक्स -->
+    <div id="noResultsMessage" class="no-results">
+      🔍 क्षमा करें, आपकी खोज से मिलता-जुलता कोई ऐप नहीं मिला।
+    </div>
+
+    <!-- विज्ञापन स्थान 2 (Bottom Banner AdSense Slot) -->
+    <div class="ad-banner" style="margin-top: 2.5rem;">
+      <!-- भविष्य में अपना दूसरा Google AdSense विज्ञापन कोड यहाँ पेस्ट करें -->
+      <span>विज्ञापन स्थान (Bottom Banner Ad - Responsive)</span>
+    </div>
+
+  </main>
+
+  <!-- फुटर -->
+  <footer>
+    <p>© 2026 मेरा एजुकेशनल हब | सभी अधिकार सुरक्षित</p>
+  </footer>
+
+  <!-- कैटेगरी फिल्टर और सर्च बार दोनों को एक साथ चलाने वाला JavaScript -->
+  <script>
+    let currentCategory = 'all';
+
+    function setCategory(category, btnElement) {
+      currentCategory = category;
+
+      // सभी बटनों से 'active' क्लास हटाएं और चुने हुए बटन पर लगाएं
+      let buttons = document.getElementsByClassName('filter-btn');
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('active');
+      }
+      btnElement.classList.add('active');
+
+      // फिल्टर लागू करें
+      applyFilters();
+    }
+
+    function applyFilters() {
+      let searchText = document.getElementById('searchInput').value.toLowerCase();
+      let tiles = document.getElementsByClassName('tile');
+      let visibleCount = 0;
+
+      for (let i = 0; i < tiles.length; i++) {
+        let title = tiles[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+        let desc = tiles[i].getElementsByTagName('p')[0].innerText.toLowerCase();
+        let tileCategory = tiles[i].getAttribute('data-category');
+
+        let matchesSearch = title.includes(searchText) || desc.includes(searchText);
+        let matchesCategory = (currentCategory === 'all') || (tileCategory === currentCategory);
+
+        if (matchesSearch && matchesCategory) {
+          tiles[i].style.display = "flex";
+          visibleCount++;
+        } else {
+          tiles[i].style.display = "none";
+        }
+      }
+
+      // अगर कोई भी टाइल नहीं दिख रही है, तो 'No Results' मैसेज दिखाएं
+      let noResultsMessage = document.getElementById('noResultsMessage');
+      if (visibleCount === 0) {
+        noResultsMessage.style.display = "block";
+      } else {
+        noResultsMessage.style.display = "none";
+      }
+    }
+
+    // Service Worker रजिस्ट्रेशन
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('Service Worker registered:', reg.scope))
+          .catch((err) => console.log('Service Worker registration failed:', err));
+      });
+    }
+  </script>
+
+</body>
+</html>
